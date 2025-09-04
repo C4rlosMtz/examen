@@ -1,0 +1,1 @@
+INSERT INTO sucursal (sucursal_id, nombre) VALUES (1, 'CDMX');
