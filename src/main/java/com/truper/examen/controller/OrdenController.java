@@ -2,6 +2,8 @@ package com.truper.examen.controller;
 
 import java.util.List;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -24,18 +26,20 @@ public class OrdenController {
 	private final OrdenService ordenService;
 
 	@PostMapping
-	public void create(@RequestBody OrdenDTO ordenDTO) {
+	public ResponseEntity<Void> create(@RequestBody OrdenDTO ordenDTO) {
 		ordenService.create(ordenDTO);
+		return ResponseEntity.status(HttpStatus.CREATED).build();
 	}
 
 	@GetMapping
-	public List<OrdenResponse> read() {
-		return ordenService.read();
+	public ResponseEntity<List<OrdenResponse>> read() {
+		return ResponseEntity.ok(ordenService.read());
 	}
 
 	@PutMapping
-	public void update(@RequestBody ProductoDTO productoDTO) {
+	public ResponseEntity<Void> update(@RequestBody ProductoDTO productoDTO) {
 		ordenService.update(productoDTO);
+		return ResponseEntity.noContent().build();
 	}
 
 }
